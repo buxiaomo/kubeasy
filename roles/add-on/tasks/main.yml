@@ -123,8 +123,7 @@
     - { "src": "nvidia-device-plugin.yaml.j2", "dest": "nvidia-device-plugin.yaml" }
     - { "src": "gpu-feature-discovery.yaml.j2", "dest": "gpu-feature-discovery.yaml" }
     - { "src": "node-feature-discovery.yaml.j2", "dest": "node-feature-discovery.yaml" }
-  when: 
-    - ENABLE_GPU_MANIFEST | default(true) | bool
+  when: hostvars | dict2items | selectattr('value.gpu', 'defined') | length > 0
   tags:
     - upgrade
     - update
@@ -137,8 +136,7 @@
     - "nvidia-device-plugin.yaml"
     - "gpu-feature-discovery.yaml"
     - "node-feature-discovery.yaml"
-  when: 
-    - ENABLE_GPU_MANIFEST | default(true) | bool
+  when: hostvars | dict2items | selectattr('value.gpu', 'defined') | length > 0
   tags:
     - upgrade
     - update
