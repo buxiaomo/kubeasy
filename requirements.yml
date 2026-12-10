@@ -30,10 +30,10 @@ export:
   examples:
     - |
       # 初始化(将会导出内置 Playbook 的 group_vars、inventory)
-      runvia playbook -i <inventory> kubeasy init
+      runvia playbook -i <inventory> kubernetes init
     - |
       # 下载软件包
-      runvia playbook -i <inventory> kubeasy download -e KUBE_VERSION=1.37.2 -e ETCD_VERSION=3.7.0 -e CNI_VERSION=1.9.1 -e CONTAINERD_VERSION=2.3.5 -e CRICTL_VERSION=1.37.0 -e RUNC_VERSION=1.5.1
+      runvia playbook -i <inventory> kubernetes download -e KUBE_VERSION=1.37.2 -e ETCD_VERSION=3.7.0 -e CNI_VERSION=1.9.1 -e CONTAINERD_VERSION=2.3.5 -e CRICTL_VERSION=1.37.0 -e RUNC_VERSION=1.5.1
     - |
       # 部署 Kubernetes 集群
-      runvia playbook -i <inventory> kubeasy deploy -e KUBE_VERSION=1.37.2 -e ETCD_VERSION=3.7.0 -e CNI_VERSION=1.9.1 -e CONTAINERD_VERSION=2.3.5 -e CRICTL_VERSION=1.37.0 -e RUNC_VERSION=1.5.1 -e KUBE_NETWORK=flannel -e KUBE_RUNTIME=containerd -e KUBE_ACTION=deploy
+      runvia playbook -i <inventory> kubernetes deploy -e KUBE_VERSION=1.37.2 -e ETCD_VERSION=3.7.0 -e CNI_VERSION=1.9.1 -e CONTAINERD_VERSION=2.3.5 -e CRICTL_VERSION=1.37.0 -e RUNC_VERSION=1.5.1 -e KUBE_NETWORK=flannel -e KUBE_RUNTIME=containerd -e KUBE_ACTION=deploy
